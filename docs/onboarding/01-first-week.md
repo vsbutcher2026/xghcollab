@@ -46,12 +46,12 @@ cannot push to it, and that is `team-web`.
 
 All four are public, and all four belong to the organization `vsbutcher2026`.
 
-| Repository                     | What it is                                                   | Who owns it                  |
-| ------------------------------ | ------------------------------------------------------------ | ---------------------------- |
-| `vsbutcher2026/xghcollab`      | The lab repository. This one. Everything below happens here. | `team-core`, `team-platform` |
-| `vsbutcher2026/web-app`        | A client repository. Empty on purpose.                       | `team-web` (triage)          |
-| `vsbutcher2026/platform-api`   | A **fork** of `web-app`. Empty on purpose.                   | —                            |
-| `vsbutcher2026/shared-lib`     | A shared library. Empty on purpose.                          | —                            |
+| Repository                   | What it is                                                   | Who owns it                  |
+| ---------------------------- | ------------------------------------------------------------ | ---------------------------- |
+| `vsbutcher2026/xghcollab`    | The lab repository. This one. Everything below happens here. | `team-core`, `team-platform` |
+| `vsbutcher2026/web-app`      | A client repository. Empty on purpose.                       | `team-web` (triage)          |
+| `vsbutcher2026/platform-api` | A **fork** of `web-app`. Empty on purpose.                   | —                            |
+| `vsbutcher2026/shared-lib`   | A shared library. Empty on purpose.                          | —                            |
 
 `platform-api` is a fork rather than a fresh repository, and it has to be: a
 pull request whose head lives in another repository is only possible when that
