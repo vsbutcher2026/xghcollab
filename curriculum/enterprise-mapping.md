@@ -146,3 +146,34 @@ with the risk each addresses; not reproduced.
 Paste the output of `bash curriculum/scripts/probe-capabilities.sh` here, and
 note every row that disagrees with the matrix above. The disagreements are the
 interesting part.
+
+Probed on 2026-12-21, in the learner environment `vsbutcher2026/xghcollab` —
+a public repository in a Free-plan organization, on the account that owns it:
+
+```
+CAPABILITY                           VERDICT          VALUE
+--------------------------------------------------------------------------------
+rulesets API (repo level)            AVAILABLE        reachable
+branch protection                    AVAILABLE        reachable, not configured (HTTP 404)
+environments (repo level)            AVAILABLE        reachable
+actions enabled                      AVAILABLE        true
+secret push protection enabled       AVAILABLE        enabled
+code scanning (public repo)          AVAILABLE        reachable, not configured (HTTP 404)
+discussions enabled                  AVAILABLE        true
+required code-owner review           AVAILABLE        reachable, not configured (HTTP 404)
+branch push restrictions             AVAILABLE        reachable, not configured (HTTP 404)
+ruleset bypass lists                 AVAILABLE        reachable (0)
+teams                                AVAILABLE        reachable
+org-wide rulesets                    ENTERPRISE-ONLY  paid plan required (HTTP 403)
+org audit log                        ENTERPRISE-ONLY  paid plan required (HTTP 404)
+projects (needs read:project scope)  AVAILABLE        reachable
+```
+
+**Nothing here disagrees with the matrix.** The "not configured" rows are not
+missing features — the endpoints answer, the repository just has not switched
+the controls on yet; Lab 05 and Lab 07 do. `ruleset bypass lists` reads `0`
+because no ruleset exists yet. `code scanning` reads "not configured" because
+the CodeQL workflow is Lab 11's work. `secret push protection` measures the
+control rather than reading a field, and a public repository answers `enabled`.
+`org-wide rulesets` and `org audit log` are Enterprise-only, which is what the
+matrix records as **Emulated**.
