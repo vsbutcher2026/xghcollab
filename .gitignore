@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Test output
+coverage/
+.vitest/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Crash dumps from Git Bash tooling
+*.stackdump
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+~$*
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local agent/tool state
+.claude/settings.local.json
+.superpowers/
+
+# Lab 11's verifier scratch directory - it mirrors main's src/ tree here to
+# execute it. The verifier removes it when it finishes; this covers a run
+# that was interrupted before it could.
+.lab11-verify-*/

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  # The event name is part of the group on purpose. A `pull_request` run and
+  # a `pull_request_review` run are not the same work, and a run that cancels
+  # the other leaves the merge gate reading a CANCELLED check - the ruleset
+  # then refuses the pull request with "2 of 3 required status checks are
+  # cancelled", even though a later run of the same context passed.
+  #
+  # Two pushes to the same branch are the same work, and they still cancel
+  # each other: both are `pull_request` events, so they share a group.
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # No `with: version:` here. The action reads the version from the
+      # packageManager field in package.json, and it throws "Multiple versions
+      # of pnpm specified" when the two disagree - which would fail every
+      # push and every pull request before a single step ran.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
